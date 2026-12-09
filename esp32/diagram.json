@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Group 4 - Smart Garden",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 112.48, "left": 283.2, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": 17.9,
+      "left": 163,
+      "attrs": { "value": "0" }
+    },
+    { "type": "wokwi-led", "id": "led", "top": -13.2, "left": 435.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 89.8,
+      "left": 459.95,
+      "rotate": 270,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    [ "pot:SIG", "esp:34", "green", [] ],
+    [ "esp:23", "r1:1", "green", [] ],
+    [ "pot:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "pot:VCC", "esp:VIN", "red", [ "v0" ] ],
+    [ "pot:SIG", "esp:D34", "green", [ "v0" ] ],
+    [ "esp:D23", "r1:1", "green", [ "h105.11", "v9.6" ] ],
+    [ "r1:2", "led:A", "green", [ "h0" ] ],
+    [ "led:C", "esp:GND.1", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
